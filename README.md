@@ -50,12 +50,15 @@ Foi desenvolvido um sistema estruturado que:
 
 ## 🧠 Diferencial
 
-O sistema não apenas organiza dados, mas:
+O sistema não apenas organiza dados, mas também:
 
-* Identifica automaticamente os principais riscos
-* Classifica prioridades de ação
-* Apoia a tomada de decisão em Segurança do Trabalho
-* Integra organização de dados com análise técnica
+- Identifica automaticamente documentos vencidos
+- Detecta ações corretivas atrasadas
+- Classifica riscos críticos
+- Gera prioridades SST por score
+- Cria relatórios gerais e relatórios por empresa
+- Gera dashboard automático em Excel
+- Apoia tomada de decisão técnica em Segurança do Trabalho
 
 ---
 
@@ -71,16 +74,29 @@ O sistema não apenas organiza dados, mas:
 
 ## 📊 Estrutura do Projeto
 
+O projeto utiliza uma arquitetura centrada por empresa, permitindo que todos os registros relacionados a uma organização fiquem agrupados na mesma estrutura.
+
 ```text
-Projeto_SST/
-├── obsidian/                # Base de dados (notas estruturadas)
-├── automacao_python/
-│   ├── modules/            # Módulos Python (pipeline, análise, etc.)
-│   ├── output/
-│   │   ├── excel/          # Base consolidada
-│   │   ├── relatorios/     # Relatórios gerenciais
-│   │   ├── prioridades/    # Lista de prioridades
-│   │   └── logs/           # Logs de validação
+SST/
+├── 00 - Dashboards/
+├── 01 - Empresas/
+│   ├── EMP-001/
+│   │   ├── Empresa/
+│   │   │   └── EMP-001.md
+│   │   ├── Inspecoes/
+│   │   ├── Riscos/
+│   │   ├── Acoes Corretivas/
+│   │   └── Documentos/
+│   │
+│   ├── EMP-002/
+│   │   ├── Empresa/
+│   │   ├── Inspecoes/
+│   │   ├── Riscos/
+│   │   ├── Acoes Corretivas/
+│   │   └── Documentos/
+│
+├── 02 - Normas/
+└── 03 - Templates/
 ```
 
 ---
@@ -126,6 +142,32 @@ O sistema gera automaticamente:
 4. Gera base estruturada
 5. Cria análises e relatórios
 6. Define prioridades automaticamente
+
+---
+
+## 🧩 Modelo de Dados
+
+Cada nota do Obsidian possui propriedades estruturadas em YAML, permitindo que o sistema funcione como uma base de dados relacional.
+
+Exemplos de entidades:
+
+- Empresas
+- Documentos
+- Inspeções
+- Riscos
+- Ações corretivas
+- Normas
+
+Os relacionamentos são realizados por IDs padronizados, como:
+
+```text
+EMP-001
+DOC-001
+INS-001
+RSK-001
+ACT-001
+```
+
 
 ---
 
